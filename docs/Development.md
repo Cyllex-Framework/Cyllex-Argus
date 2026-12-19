@@ -252,7 +252,7 @@ src/cyllex_argus/
 ├── watchers/         Standing monitors: scheduler, deterministic change diff, snapshots & events
 ├── notify/           HMAC-signed webhook dispatch for watcher change alerts
 ├── evaluation/       Offline eval harness for the pipeline
-├── enrichment/       Opt-in external enrichers (crt.sh, nvd, urlhaus, cisa-kev, greynoise, virustotal)
+├── enrichment/       Opt-in external enrichers (crt.sh, nvd, urlhaus, cisa-kev, greynoise, netapi, virustotal)
 ├── importers/        STIX 2.1 bundle ingest (pairs with the STIX exporter)
 └── web/              FastAPI backend: routes, security middleware, jobs, SSE, trace endpoints
     └── static/       Committed Vite build of the React interface

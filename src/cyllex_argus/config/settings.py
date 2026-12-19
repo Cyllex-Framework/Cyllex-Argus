@@ -187,7 +187,7 @@ class EnricherConfig(BaseModel):
     `enabled = False` is the OPSEC-safe default — nothing crosses the machine's boundary
     unless the operator explicitly opts in to that specific enricher. `api_key` and
     `env_api_key` are empty by default; enrichers that need no key (URLhaus, GreyNoise
-    Community, crt.sh, NVD, KEV) ignore both.
+    Community, NetAPI, crt.sh, NVD, KEV) ignore both.
     """
     enabled: bool = False
     api_key: str = ""
