@@ -89,7 +89,7 @@ verbatim since several MISP deployments 401 on a `Bearer` prefix.
 
 **IOCs are not imported here.** Only link-shaped Attributes become candidates; `ip-src`,
 `domain`, `md5` and friends are useless for the Collector (which needs a document URL to
-fetch) and belong in the enrichment pass (VirusTotal, URLhaus, GreyNoise).
+fetch) and belong in the enrichment pass (VirusTotal, URLhaus, GreyNoise, NetAPI).
 
 ## IOC enrichment (opt-in, default off)
 
@@ -105,6 +105,10 @@ enabled = true
 
 # Public Community API, anonymous (rate-limited).
 [enrichment.enrichers.greynoise]
+enabled = true
+
+# NetAPI compromised lists (attacker IPs, malware and phishing domains), free JSON API, no key.
+[enrichment.enrichers.netapi]
 enabled = true
 
 # BYO key — env preferred, toml fallback.
@@ -206,6 +210,7 @@ exactly what would leave the machine before opting in.
 | `urlhaus` | `url`, `file-hash` (MD5/SHA256) | HTTP POST to urlhaus-api.abuse.ch. | URL status, threat label, tags, date added, malware family |
 | `cisa-kev` | `vulnerability` (CVE id) | One HTTP GET to cisa.gov downloads the KEV catalog (~1 MB), cached 24h. | Known-exploited status, dateAdded, dueDate, required action |
 | `greynoise` | `ip-address` | The exact IP goes to api.greynoise.io as a path parameter (Community API, anonymous). | Noise / RIOT classification, scanner name, last-seen, a link |
+| `netapi` | `ipv4-addr`, `domain-name` | The exact IP or domain goes to netapi.com as a query parameter (free JSON API, no key). | Listed now / ever, threat type, reason, first / last seen |
 | `virustotal` | `file-hash` (MD5/SHA1/SHA256), `url`, `domain-name`, `ip-address` | GET to www.virustotal.com/api/v3 (files / urls / domains / ip_addresses) with your API key. | Detection stats, vendor labels, reputation, first / last-seen dates |
 
 The runner records a `stage='enrichment'` event in `pipeline_events` for each call. Automatic

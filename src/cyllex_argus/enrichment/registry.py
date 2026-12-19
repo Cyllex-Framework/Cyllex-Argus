@@ -24,6 +24,7 @@ def available_enrichers(virustotal_api_key: str = "", virustotal_env_api_key: st
     from cyllex_argus.enrichment.crtsh import CrtShEnricher
     from cyllex_argus.enrichment.greynoise import GreyNoiseEnricher
     from cyllex_argus.enrichment.kev import CisaKevEnricher
+    from cyllex_argus.enrichment.netapi import NetApiEnricher
     from cyllex_argus.enrichment.nvd import NvdEnricher
     from cyllex_argus.enrichment.urlhaus import UrlhausEnricher
     from cyllex_argus.enrichment.virustotal import VirusTotalEnricher
@@ -33,5 +34,6 @@ def available_enrichers(virustotal_api_key: str = "", virustotal_env_api_key: st
         UrlhausEnricher.name: UrlhausEnricher(),
         CisaKevEnricher.name: CisaKevEnricher(),
         GreyNoiseEnricher.name: GreyNoiseEnricher(),
+        NetApiEnricher.name: NetApiEnricher(),
         VirusTotalEnricher.name: VirusTotalEnricher(api_key=virustotal_api_key, env_api_key=virustotal_env_api_key),
     }
